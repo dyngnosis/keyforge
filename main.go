@@ -37,8 +37,8 @@ func main() {
 	api := r.Group("/api/v1", middleware.RequireAPIKey())
 	{
 		api.POST("/keys/validate", handlers.ValidateKey)
-		api.GET("/keys", handlers.APIListKeys)
-		api.POST("/keys", handlers.APICreateKey)
+		api.GET("/keys", middleware.RequireScope("read"), handlers.APIListKeys)
+		api.POST("/keys", middleware.RequireScope("write"), handlers.APICreateKey)
 		api.DELETE("/keys/:id", handlers.APIRevokeKey)
 	}
 
