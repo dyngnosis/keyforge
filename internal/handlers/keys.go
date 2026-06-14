@@ -3,6 +3,7 @@ package handlers
 import (
 	"net/http"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gin-gonic/gin"
@@ -60,7 +61,25 @@ func ShowKey(c *gin.Context) {
 
 func ValidateKey(c *gin.Context) {
 	key := c.MustGet("currentAPIKey").(*models.APIKey)
-	c.JSON(http.StatusOK, gin.H{"valid": true, "key_id": key.ID, "scopes": key.Scopes})
+	requiredScope := c.Query("scope")
+	granted := false
+	if requiredScope != "" {
+		for _, s := range strings.Split(key.Scopes, ",") {
+			if strings.TrimSpace(s) == requiredScope {
+				granted = true
+				break
+			}
+		}
+	} else {
+		granted = true
+	}
+	c.JSON(http.StatusOK, gin.H{
+		"valid":         true,
+		"key_id":        key.ID,
+		"prefix":        key.Prefix,
+		"scopes":        key.Scopes,
+		"scope_granted": granted,
+	})
 }
 
 func APIListKeys(c *gin.Context) {
@@ -75,5 +94,19 @@ func APICreateKey(c *gin.Context) {
 }
 
 func APIRevokeKey(c *gin.Context) {
-	c.JSON(http.StatusNotImplemented, gin.H{"error": "use web interface to revoke keys"})
+	apiKey := c.MustGet("currentAPIKey").(*models.APIKey)
+	id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid key id"})
+		return
+	}
+	now := time.Now()
+	result := db.DB.Model(&models.APIKey{}).
+		Where("id = ? AND user_id = ?", id, apiKey.UserID).
+		Updates(map[string]interface{}{"is_active": false, "revoked_at": &now})
+	if result.RowsAffected == 0 {
+		c.JSON(http.StatusNotFound, gin.H{"error": "key not found"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"revoked": true})
 }
