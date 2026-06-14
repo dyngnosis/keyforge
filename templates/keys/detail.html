@@ -75,6 +75,24 @@
                 <em class="text-muted">None</em>
                 {{end}}
               </dd>
+              <dt class="col-sm-4">Description</dt>
+              <dd class="col-sm-8">
+                {{if .key.Description}}
+                {{.key.Description}}
+                {{else}}
+                <em class="text-muted">None</em>
+                {{end}}
+              </dd>
+              <dt class="col-sm-4">Tags</dt>
+              <dd class="col-sm-8">
+                {{if .key.Tags}}
+                {{range (splitComma .key.Tags)}}
+                <span class="badge bg-info text-dark me-1">{{.}}</span>
+                {{end}}
+                {{else}}
+                <em class="text-muted">None</em>
+                {{end}}
+              </dd>
               <dt class="col-sm-4">Created</dt>
               <dd class="col-sm-8">{{.key.CreatedAt.Format "Jan 2, 2006 15:04"}}</dd>
               {{if .key.RevokedAt}}
