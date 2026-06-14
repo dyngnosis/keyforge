@@ -1,0 +1,5 @@
+keyforge
+keyforge.exe
+data/
+.env
+go.sum

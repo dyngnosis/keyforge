@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.title}} — Keyforge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/dashboard">&#128273; Keyforge</a>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link active" href="/keys">API Keys</a></li>
+          <li class="nav-item"><a class="nav-link" href="/audit">Audit Log</a></li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">{{.currentUser.Username}}</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/logout">Sign Out</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row mb-3">
+      <div class="col">
+        <h3>API Keys</h3>
+      </div>
+      <div class="col-auto">
+        <a href="/keys/new" class="btn btn-primary">+ New Key</a>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Prefix</th>
+              <th>Name</th>
+              <th>Scopes</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {{range .keys}}
+            <tr>
+              <td><a href="/keys/{{.ID}}" class="font-monospace text-decoration-none">{{.Prefix}}...</a></td>
+              <td><a href="/keys/{{.ID}}" class="text-decoration-none">{{.Name}}</a></td>
+              <td>
+                {{if .Scopes}}
+                <span class="badge bg-secondary">{{.Scopes}}</span>
+                {{else}}
+                <span class="text-muted">—</span>
+                {{end}}
+              </td>
+              <td>
+                {{if .IsActive}}
+                <span class="badge bg-success">Active</span>
+                {{else}}
+                <span class="badge bg-danger">Revoked</span>
+                {{end}}
+              </td>
+              <td class="text-muted small">{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+              <td>
+                {{if .IsActive}}
+                <form method="POST" action="/keys/{{.ID}}/revoke" class="d-inline" onsubmit="return confirm('Revoke this key?')">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Revoke</button>
+                </form>
+                {{end}}
+              </td>
+            </tr>
+            {{else}}
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">No API keys yet. <a href="/keys/new">Create one</a>.</td>
+            </tr>
+            {{end}}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

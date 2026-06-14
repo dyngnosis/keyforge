@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.title}} — Keyforge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/dashboard">&#128273; Keyforge</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="/dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/keys">API Keys</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/audit">Audit Log</a>
+          </li>
+        </ul>
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              {{.currentUser.Username}}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/logout">Sign Out</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row mb-4">
+      <div class="col">
+        <h3>Dashboard</h3>
+        <p class="text-muted">Welcome back, {{.currentUser.Username}}</p>
+      </div>
+      <div class="col-auto">
+        <a href="/keys/new" class="btn btn-primary">+ New API Key</a>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1">
+                <h6 class="text-muted mb-1">Total Keys</h6>
+                <h2 class="mb-0 fw-bold">{{.totalKeys}}</h2>
+              </div>
+              <div class="fs-1 text-secondary opacity-25">&#128272;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="flex-grow-1">
+                <h6 class="text-muted mb-1">Active Keys</h6>
+                <h2 class="mb-0 fw-bold text-success">{{.activeKeys}}</h2>
+              </div>
+              <div class="fs-1 text-success opacity-25">&#10003;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-0 pt-3">
+        <h5 class="mb-0">Quick Actions</h5>
+      </div>
+      <div class="card-body">
+        <div class="list-group list-group-flush">
+          <a href="/keys/new" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            Create a new API key
+            <span class="badge bg-primary rounded-pill">New</span>
+          </a>
+          <a href="/keys" class="list-group-item list-group-item-action">
+            Manage existing keys
+          </a>
+          <a href="/audit" class="list-group-item list-group-item-action">
+            View audit log
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
