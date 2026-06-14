@@ -47,6 +47,7 @@
               <th>Prefix</th>
               <th>Name</th>
               <th>Scopes</th>
+              <th>Tags</th>
               <th>Status</th>
               <th>Created</th>
               <th></th>
@@ -56,10 +57,25 @@
             {{range .keys}}
             <tr>
               <td><a href="/keys/{{.ID}}" class="font-monospace text-decoration-none">{{.Prefix}}...</a></td>
-              <td><a href="/keys/{{.ID}}" class="text-decoration-none">{{.Name}}</a></td>
+              <td>
+                {{if .Description}}
+                <a href="/keys/{{.ID}}" class="text-decoration-none" data-bs-toggle="tooltip" title="{{.Description}}">{{.Name}}</a>
+                {{else}}
+                <a href="/keys/{{.ID}}" class="text-decoration-none">{{.Name}}</a>
+                {{end}}
+              </td>
               <td>
                 {{if .Scopes}}
                 <span class="badge bg-secondary">{{.Scopes}}</span>
+                {{else}}
+                <span class="text-muted">—</span>
+                {{end}}
+              </td>
+              <td>
+                {{if .Tags}}
+                {{range (splitComma .Tags)}}
+                <span class="badge bg-info text-dark me-1">{{.}}</span>
+                {{end}}
                 {{else}}
                 <span class="text-muted">—</span>
                 {{end}}
@@ -82,7 +98,7 @@
             </tr>
             {{else}}
             <tr>
-              <td colspan="6" class="text-center text-muted py-4">No API keys yet. <a href="/keys/new">Create one</a>.</td>
+              <td colspan="7" class="text-center text-muted py-4">No API keys yet. <a href="/keys/new">Create one</a>.</td>
             </tr>
             {{end}}
           </tbody>
@@ -92,5 +108,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const tooltipEls = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+    tooltipEls.forEach(el => new bootstrap.Tooltip(el));
+  </script>
 </body>
 </html>

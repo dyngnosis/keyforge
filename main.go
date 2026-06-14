@@ -1,7 +1,9 @@
 package main
 
 import (
+	"html/template"
 	"log"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/dyngnosis/keyforge/internal/db"
@@ -15,6 +17,20 @@ func main() {
 	}
 
 	r := gin.Default()
+
+	r.SetFuncMap(template.FuncMap{
+		"splitComma": func(s string) []string {
+			parts := strings.Split(s, ",")
+			result := make([]string, 0, len(parts))
+			for _, p := range parts {
+				if t := strings.TrimSpace(p); t != "" {
+					result = append(result, t)
+				}
+			}
+			return result
+		},
+	})
+
 	r.LoadHTMLGlob("templates/**/*")
 	r.Static("/static", "./static")
 

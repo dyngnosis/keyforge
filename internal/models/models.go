@@ -15,15 +15,17 @@ type User struct {
 
 type APIKey struct {
 	gorm.Model
-	UserID     uint       `gorm:"index"`
-	Name       string     `gorm:"not null"`
-	KeyHash    string     `gorm:"uniqueIndex"`
-	Prefix     string     `gorm:"size:8"`
-	Scopes     string
-	IsActive   bool       `gorm:"default:true"`
-	LastUsedAt *time.Time
-	ExpiresAt  *time.Time
-	RevokedAt  *time.Time
+	UserID      uint       `gorm:"index"`
+	Name        string     `gorm:"not null"`
+	KeyHash     string     `gorm:"uniqueIndex"`
+	Prefix      string     `gorm:"size:8"`
+	Scopes      string
+	Description string     `gorm:"type:text"`
+	Tags        string     `gorm:"type:text"`
+	IsActive    bool       `gorm:"default:true"`
+	LastUsedAt  *time.Time
+	ExpiresAt   *time.Time
+	RevokedAt   *time.Time
 }
 
 type UsageLog struct {
